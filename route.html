@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MISHWAR STYLE — Route</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#070707;--white:#f3f1ed;--grey:#b5b1a9;--mid:#68645f;
+  --gold:#c9ab6e;--glass:rgba(255,255,255,.035);--gb:rgba(255,255,255,.07);
+  --fd:'Bebas Neue',sans-serif;--fs:'Cormorant Garamond',serif;--fm:'Space Mono',monospace;
+  --expo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.76,0,.24,1);
+}
+html{scroll-behavior:auto}
+body{background:var(--black);color:var(--white);font-family:var(--fs);overflow-x:hidden;cursor:auto}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:10000}
+
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:padding .4s,background .4s}
+#nav.sc{padding:1rem 3rem;background:rgba(7,7,7,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--gb)}
+.nlogo{font-family:var(--fd);font-size:1.6rem;letter-spacing:.2em}
+.nlogo a{color:var(--white)}.nlogo a span{color:var(--gold)}
+.nlinks{display:flex;gap:2.5rem}
+.nlinks a{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);position:relative;transition:color .3s;cursor:pointer}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nlinks a:hover,.nlinks a.active{color:var(--white)}
+.nlinks a:hover::after,.nlinks a.active::after{width:100%}
+.nright{display:flex;align-items:center;gap:1.5rem}
+.ntag{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--gold);border:1px solid var(--gold);padding:.22rem .6rem}
+.ncart{font-family:var(--fm);font-size:.62rem;color:var(--white);background:none;border:1px solid var(--gb);padding:.5rem 1.1rem;cursor:pointer;transition:border-color .3s,color .3s}
+.ncart:hover{border-color:var(--gold);color:var(--gold)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hbg span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s}
+.mmenu{position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateX(100%);transition:transform .55s var(--io)}
+.mmenu.open{transform:translateX(0)}
+.mlinks{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.mlinks a{font-family:var(--fd);font-size:3.5rem;letter-spacing:.08em;transition:color .3s;cursor:pointer}
+.mlinks a:hover{color:var(--gold)}
+.mfoot{position:absolute;bottom:3rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--mid)}
+
+/* PAGE HERO */
+.page-hero{height:62vh;min-height:420px;display:flex;align-items:flex-end;padding:0 4rem 5.5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--gb)}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 40%,rgba(201,171,110,.07),transparent 58%)}
+.page-hero::after{content:'ROUTE';position:absolute;right:-2rem;bottom:-3rem;font-family:var(--fd);font-size:22vw;color:rgba(255,255,255,.02);letter-spacing:.05em;line-height:1;pointer-events:none;z-index:0}
+.ph-inner{position:relative;z-index:1}
+.ph-ey{font-family:var(--fm);font-size:.58rem;letter-spacing:.38em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem}
+.ph-title{font-family:var(--fd);font-size:clamp(4rem,11vw,10rem);letter-spacing:.04em;line-height:.9}
+.ph-sub{font-family:var(--fs);font-style:italic;font-size:1.1rem;font-weight:300;color:var(--grey);margin-top:1.8rem;max-width:520px;line-height:1.65}
+
+/* LIVE STATUS STRIP */
+.live-strip{display:flex;align-items:center;justify-content:center;gap:2rem;padding:1.2rem 4rem;background:rgba(201,171,110,.08);border-bottom:1px solid var(--gb)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px var(--gold)}50%{box-shadow:0 0 20px var(--gold),0 0 40px rgba(201,171,110,.3)}}
+.live-text{font-family:var(--fm);font-size:.6rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.live-city{font-family:var(--fd);font-size:1.2rem;letter-spacing:.1em;color:var(--white)}
+
+/* ROUTE MAP SECTION */
+.route-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:80vh}
+.route-left{padding:6rem 4rem;border-right:1px solid var(--gb);display:flex;flex-direction:column;justify-content:center}
+.route-eyebrow{font-family:var(--fm);font-size:.58rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem}
+.route-title{font-family:var(--fd);font-size:clamp(3rem,6vw,5.5rem);letter-spacing:.04em;line-height:1;margin-bottom:2.5rem}
+.route-desc{font-family:var(--fs);font-size:1.05rem;font-weight:300;line-height:1.82;color:var(--grey);margin-bottom:3.5rem;max-width:440px}
+.city-list{display:flex;flex-direction:column;gap:0}
+.city-item{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--gb);transition:background .2s}
+.city-item:first-child{border-top:1px solid var(--gb)}
+.cdot{width:7px;height:7px;border-radius:50%;background:var(--mid);display:block;justify-self:center}
+.city-item.done .cdot{background:var(--gold)}
+.city-item.now .cdot{background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 1.8s ease-in-out infinite}
+.cname{font-family:var(--fs);font-size:1.05rem;font-weight:300}
+.city-item.now .cname{color:var(--gold)}
+.city-item.upcoming .cname{color:var(--mid)}
+.cdate{font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;color:var(--mid);text-transform:uppercase;text-align:right}
+.city-item.now .cdate{color:var(--gold)}
+
+/* MAP CANVAS SIDE */
+.route-right{position:relative;background:#0a0a0a;display:flex;flex-direction:column}
+.map-label{position:absolute;top:2rem;left:2rem;font-family:var(--fm);font-size:.52rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;z-index:2}
+.map-label::before{content:'●';margin-right:.5rem;animation:pulse 1.8s ease-in-out infinite}
+#route-canvas{width:100%;height:100%;display:block;min-height:500px}
+
+/* EVENTS SECTION */
+.events{padding:8rem 4rem;border-top:1px solid var(--gb)}
+.ev-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem}
+.ev-title{font-family:var(--fd);font-size:clamp(3rem,6vw,5rem);letter-spacing:.04em;line-height:1}
+.ev-sub{font-family:var(--fs);font-style:italic;font-size:1rem;color:var(--grey);max-width:280px;text-align:right;line-height:1.6}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gb)}
+.ev-card{background:var(--black);padding:3rem 2.5rem;display:flex;flex-direction:column;gap:1.2rem;transition:background .3s;position:relative;overflow:hidden;cursor:pointer}
+.ev-card::before{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .5s var(--expo)}
+.ev-card:hover{background:#0e0e0e}
+.ev-card:hover::before{width:100%}
+.ev-num{font-family:var(--fm);font-size:.52rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.ev-city{font-family:var(--fd);font-size:2.5rem;letter-spacing:.06em;line-height:1}
+.ev-date{font-family:var(--fm);font-size:.58rem;letter-spacing:.18em;color:var(--mid);text-transform:uppercase}
+.ev-desc{font-family:var(--fs);font-size:.95rem;font-weight:300;color:var(--grey);line-height:1.7;margin-top:.5rem}
+.ev-status{font-family:var(--fm);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--gb)}
+.ev-status.done{color:var(--mid)}
+.ev-status.now{color:var(--gold)}
+.ev-status.soon{color:#aaa}
+.ev-status.upcoming{color:var(--grey)}
+
+/* NOTIFY SECTION */
+.notify{padding:8rem 4rem;background:#0a0a0a;border-top:1px solid var(--gb);display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.notify-text h2{font-family:var(--fd);font-size:clamp(3rem,6vw,5rem);letter-spacing:.04em;line-height:1;margin-bottom:1.5rem}
+.notify-text p{font-family:var(--fs);font-size:1.05rem;font-weight:300;color:var(--grey);line-height:1.8}
+.notify-form{display:flex;flex-direction:column;gap:1rem}
+.nf-label{font-family:var(--fm);font-size:.58rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.nf-row{display:flex}
+.nf-input{flex:1;background:var(--glass);border:1px solid var(--gb);border-right:none;color:var(--white);font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;padding:1rem 1.5rem;outline:none;transition:border-color .3s}
+.nf-input:focus{border-color:var(--gold)}.nf-input::placeholder{color:var(--mid)}
+.btn-p{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--black);background:var(--white);padding:1rem 2.2rem;border:none;cursor:pointer;position:relative;overflow:hidden;flex-shrink:0}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .45s var(--io);z-index:0}
+.btn-p:hover::before{transform:translateX(0)}
+.btn-p span{position:relative;z-index:1}
+.nf-cities{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
+.nf-city{font-family:var(--fm);font-size:.55rem;letter-spacing:.15em;color:var(--mid);border:1px solid var(--gb);padding:.35rem .85rem;cursor:pointer;transition:border-color .3s,color .3s;text-transform:uppercase}
+.nf-city.sel,.nf-city:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MARQUEE */
+.marquee{overflow:hidden;background:var(--gold);padding:.8rem 0;white-space:nowrap}
+.mtrack{display:inline-flex;align-items:center;gap:2rem;animation:mq 32s linear infinite}
+.mtrack span{font-family:var(--fm);font-size:.62rem;letter-spacing:.22em;color:var(--black);text-transform:uppercase;flex-shrink:0}
+.mtrack .dot{font-size:.45rem}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* FOOTER */
+#foot{padding:5rem 4rem 3rem;border-top:1px solid var(--gb)}
+.ftop{display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem}
+.fbrand{font-family:var(--fd);font-size:clamp(3rem,8vw,7rem);letter-spacing:.15em;color:rgba(255,255,255,.055);line-height:1}
+.ftag{font-family:var(--fs);font-style:italic;font-size:1.1rem;color:var(--mid)}
+.flinks{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-bottom:4rem}
+.fcol{display:flex;flex-direction:column;gap:1rem}
+.fcol h4{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.fcol a{font-family:var(--fs);font-size:1rem;font-weight:300;transition:color .3s;cursor:pointer}
+.fcol a:hover{color:var(--gold)}
+.fbot{display:flex;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--gb);font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;color:var(--mid);text-transform:uppercase}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .route-wrap{grid-template-columns:1fr}
+  .route-left{border-right:none;border-bottom:1px solid var(--gb)}
+  #route-canvas{min-height:380px}
+  .ev-grid{grid-template-columns:1fr 1fr}
+  .notify{grid-template-columns:1fr;gap:4rem}
+}
+@media(max-width:768px){
+  #nav{padding:1.2rem 1.5rem}#nav.sc{padding:1rem 1.5rem}
+  .nlinks,.nright{display:none}.hbg{display:flex}
+  .page-hero{padding:0 1.5rem 4rem;height:auto;padding-top:9rem}
+  .live-strip{flex-direction:column;gap:1rem;padding:1.5rem}
+  .route-left{padding:4rem 1.5rem}
+  .ev-grid{grid-template-columns:1fr}
+  .events{padding:5rem 1.5rem}
+  .ev-header{flex-direction:column;gap:1.5rem;align-items:flex-start}
+  .ev-sub{text-align:left}
+  .notify{padding:5rem 1.5rem}
+  #foot{padding:4rem 1.5rem 2rem}.ftop{flex-direction:column;align-items:flex-start;gap:1rem}
+  .flinks{grid-template-columns:1fr 1fr;gap:2rem}.fbot{flex-direction:column;gap:.5rem}
+}
+@media(max-width:480px){.flinks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="grain"></canvas>
+<div id="prog"></div>
+<nav id="nav">
+  <div class="nlogo"><a href="index.html">MISHWAR <span>STYLE</span></a></div>
+  <div class="nlinks">
+    <a href="drops.html">Drops</a>
+    <a href="collection.html">Collection</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="route.html" class="active">Route</a>
+  </div>
+  <div class="nright">
+    <span class="ntag">SS 25</span>
+    <button class="ncart">Bag (0)</button>
+  </div>
+  <div class="hbg" id="hbg"><span></span><span></span></div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <div class="mlinks">
+    <a href="drops.html">Drops</a><a href="collection.html">Collection</a>
+    <a href="lookbook.html">Lookbook</a><a href="route.html">Route</a>
+  </div>
+  <div class="mfoot">Mishwar Style — SS 2025</div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="ph-inner">
+    <div class="ph-ey">The Movement — SS 2025</div>
+    <h1 class="ph-title">ROUTE</h1>
+    <p class="ph-sub">Mishwar doesn't have a store. We have a caravan. Track where we are, where we've been, and where we're heading next.</p>
+  </div>
+</section>
+
+<!-- LIVE STATUS -->
+<div class="live-strip">
+  <div class="live-dot"></div>
+  <span class="live-text">Currently Live In</span>
+  <span class="live-city">Paris, France</span>
+  <span class="live-text">—</span>
+  <span class="live-text">Urban Nomad Drop Active · 15 Pieces Left</span>
+</div>
+
+<!-- ROUTE MAP SECTION -->
+<div class="route-wrap">
+  <div class="route-left" data-route-left>
+    <div class="route-eyebrow">Live Route — SS 2025</div>
+    <h2 class="route-title">We Move.<br/>You Follow.</h2>
+    <p class="route-desc">Six cities. One caravan. Mishwar Style rolls city to city, setting up for 24–48 hours before vanishing. Follow the route to catch the next exclusive release near you.</p>
+
+    <div class="city-list">
+      <div class="city-item done">
+        <span class="cdot"></span>
+        <span class="cname">Casablanca</span>
+        <span class="cdate">MAR 2025 — Completed</span>
+      </div>
+      <div class="city-item done">
+        <span class="cdot"></span>
+        <span class="cname">Marrakech</span>
+        <span class="cdate">APR 2025 — Completed</span>
+      </div>
+      <div class="city-item now">
+        <span class="cdot"></span>
+        <span class="cname">Paris</span>
+        <span class="cdate">MAY 2025 — Now</span>
+      </div>
+      <div class="city-item upcoming">
+        <span class="cdot"></span>
+        <span class="cname">Berlin</span>
+        <span class="cdate">JUL 2025 — Upcoming</span>
+      </div>
+      <div class="city-item upcoming">
+        <span class="cdot"></span>
+        <span class="cname">New York</span>
+        <span class="cdate">SEP 2025 — Upcoming</span>
+      </div>
+      <div class="city-item upcoming">
+        <span class="cdot"></span>
+        <span class="cname">Tokyo</span>
+        <span class="cdate">NOV 2025 — Upcoming</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-right">
+    <div class="map-label">Live Tracking</div>
+    <canvas id="route-canvas"></canvas>
+  </div>
+</div>
+
+<!-- EVENTS GRID -->
+<section class="events">
+  <div class="ev-header">
+    <h2 class="ev-title">All Stops<br/>SS 2025</h2>
+    <p class="ev-sub">Each city gets one drop window. Miss it and wait for the next tour.</p>
+  </div>
+  <div class="ev-grid">
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 01</span>
+      <div class="ev-city">Casablanca</div>
+      <div class="ev-date">March 14–15, 2025</div>
+      <p class="ev-desc">The origin. Where Mishwar was born. The Casablanca Nights drop sold out in 11 minutes at the medina pop-up.</p>
+      <div class="ev-status done">Completed — Sold Out</div>
+    </div>
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 02</span>
+      <div class="ev-city">Marrakech</div>
+      <div class="ev-date">April 22–23, 2025</div>
+      <p class="ev-desc">Desert Motion dropped in the shadow of the Atlas mountains. 8 exclusive pieces, 3 still available online.</p>
+      <div class="ev-status done">Completed — 3 Remaining</div>
+    </div>
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 03</span>
+      <div class="ev-city">Paris</div>
+      <div class="ev-date">May 19–20, 2025</div>
+      <p class="ev-desc">Urban Nomad is live now in the 10th arrondissement. Find us before we disappear. 15 pieces remaining.</p>
+      <div class="ev-status now">● Live Now — 15 Pieces Left</div>
+    </div>
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 04</span>
+      <div class="ev-city">Berlin</div>
+      <div class="ev-date">July 10–11, 2025</div>
+      <p class="ev-desc">Midnight Route arrives in Berlin. The darkest drop of the season — deep blacks, subtle sheens, after-dark tailoring.</p>
+      <div class="ev-status soon">Dropping Soon — July 2025</div>
+    </div>
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 05</span>
+      <div class="ev-city">New York</div>
+      <div class="ev-date">September 2025</div>
+      <p class="ev-desc">The caravan crosses the Atlantic. New York gets its own exclusive capsule — details dropping closer to the date.</p>
+      <div class="ev-status upcoming">Upcoming — Register Below</div>
+    </div>
+    <div class="ev-card" data-ev>
+      <span class="ev-num">Stop 06</span>
+      <div class="ev-city">Tokyo</div>
+      <div class="ev-date">November 2025</div>
+      <p class="ev-desc">The final stop of SS25. Tokyo closes the season with a collection designed in collaboration with local artists.</p>
+      <div class="ev-status upcoming">Upcoming — Register Below</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFY -->
+<section class="notify" data-notify>
+  <div class="notify-text">
+    <h2>Get Notified<br/>Before We Arrive</h2>
+    <p>Drop us your city and email. We'll reach out 48 hours before the caravan pulls up so you have time to plan — and secure your piece before anyone else.</p>
+  </div>
+  <div class="notify-form">
+    <div class="nf-label">Select Your City</div>
+    <div class="nf-cities">
+      <div class="nf-city sel">Paris</div>
+      <div class="nf-city">Berlin</div>
+      <div class="nf-city">New York</div>
+      <div class="nf-city">Tokyo</div>
+      <div class="nf-city">London</div>
+      <div class="nf-city">Dubai</div>
+    </div>
+    <div class="nf-label" style="margin-top:1.5rem">Your Email</div>
+    <div class="nf-row">
+      <input type="email" placeholder="your@email.com" class="nf-input"/>
+      <button class="btn-p magnetic"><span>Notify Me</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="mtrack">
+  <span>CASABLANCA</span><span class="dot">✦</span>
+  <span>MARRAKECH</span><span class="dot">✦</span>
+  <span>PARIS</span><span class="dot">✦</span>
+  <span>BERLIN</span><span class="dot">✦</span>
+  <span>NEW YORK</span><span class="dot">✦</span>
+  <span>TOKYO</span><span class="dot">✦</span>
+  <span>MISHWAR STYLE</span><span class="dot">✦</span>
+  <span>FASHION IN MOTION</span><span class="dot">✦</span>
+  <span>CASABLANCA</span><span class="dot">✦</span>
+  <span>MARRAKECH</span><span class="dot">✦</span>
+  <span>PARIS</span><span class="dot">✦</span>
+  <span>BERLIN</span><span class="dot">✦</span>
+  <span>NEW YORK</span><span class="dot">✦</span>
+  <span>TOKYO</span><span class="dot">✦</span>
+  <span>MISHWAR STYLE</span><span class="dot">✦</span>
+  <span>FASHION IN MOTION</span><span class="dot">✦</span>
+</div></div>
+
+<footer id="foot">
+  <div class="ftop"><div class="fbrand">MISHWAR</div><div class="ftag">Fashion In Motion</div></div>
+  <div class="flinks">
+    <div class="fcol">
+      <h4>Route SS25</h4>
+      <a href="#">Casablanca ✓</a>
+      <a href="#">Marrakech ✓</a>
+      <a href="#">Paris — Now</a>
+      <a href="#">Berlin — July</a>
+    </div>
+    <div class="fcol">
+      <h4>Navigate</h4>
+      <a href="drops.html">Drops</a>
+      <a href="collection.html">Collection</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="index.html">Home</a>
+    </div>
+    <div class="fcol">
+      <h4>Social</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="fbot"><span>© 2025 Mishwar Style</span><span>Casablanca → Global</span></div>
+</footer>
+
+<script>
+/* GRAIN */
+(function(){const c=document.getElementById('grain'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight;}function draw(){x.clearRect(0,0,c.width,c.height);const id=x.createImageData(c.width,c.height),d=id.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=36;}x.putImageData(id,0,0);setTimeout(()=>requestAnimationFrame(draw),55);}window.addEventListener('resize',rs);rs();draw();})();
+
+/* Hide loader instantly on sub-pages */
+(function(){
+  var L=document.getElementById('loader');
+  if(L) L.style.display='none';
+})();
+
+/* LENIS */
+const lenis=new Lenis({duration:1.35,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothTouch:false});
+(function rf(t){lenis.raf(t);requestAnimationFrame(rf);})(0);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.on('scroll',({progress})=>{document.getElementById('prog').style.width=(progress*100)+'%';});
+
+/* MAGNETIC */
+function initMag(){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-(r.left+r.width/2))*.28,y:(e.clientY-(r.top+r.height/2))*.28,duration:.4,ease:'power2.out'});});el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));});}
+
+/* NAV */
+ScrollTrigger.create({start:'top -80',onEnter:()=>document.getElementById('nav').classList.add('sc'),onLeaveBack:()=>document.getElementById('nav').classList.remove('sc')});
+
+/* HAMBURGER */
+(function(){const h=document.getElementById('hbg'),m=document.getElementById('mmenu');let o=false;h.addEventListener('click',()=>{o=!o;m.classList.toggle('open',o);const s=h.querySelectorAll('span');o?(gsap.to(s[0],{rotate:45,y:3,duration:.3}),gsap.to(s[1],{rotate:-45,y:-3,duration:.3})):gsap.to(s,{rotate:0,y:0,duration:.3});});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{o=false;m.classList.remove('open');gsap.to(h.querySelectorAll('span'),{rotate:0,y:0,duration:.3});}));})();
+
+/* PAGE HERO IN */
+gsap.from('.ph-ey',{opacity:0,y:18,duration:.8,ease:'expo.out',delay:.2});
+gsap.from('.ph-title',{opacity:0,y:55,duration:1.2,ease:'expo.out',delay:.35});
+gsap.from('.ph-sub',{opacity:0,y:28,duration:.9,ease:'expo.out',delay:.55});
+
+/* ROUTE LEFT */
+gsap.from('[data-route-left] .route-eyebrow, [data-route-left] .route-title, [data-route-left] .route-desc',{
+  opacity:0,y:40,duration:1,stagger:.12,ease:'expo.out',
+  scrollTrigger:{trigger:'[data-route-left]',start:'top 78%',toggleActions:'play none none none'}
+});
+gsap.utils.toArray('.city-item').forEach((el,i)=>{
+  gsap.from(el,{opacity:0,x:-30,duration:.7,delay:i*.08,ease:'expo.out',
+    scrollTrigger:{trigger:'.city-list',start:'top 80%',toggleActions:'play none none none'}});
+});
+
+/* EVENT CARDS */
+gsap.utils.toArray('[data-ev]').forEach((c,i)=>{
+  gsap.from(c,{opacity:0,y:40,duration:.9,delay:(i%3)*.1,ease:'expo.out',
+    scrollTrigger:{trigger:c,start:'top 88%',toggleActions:'play none none none'}});
+});
+
+/* NOTIFY */
+gsap.utils.toArray('[data-notify]').forEach(el=>{
+  gsap.from(el.querySelector('.notify-text'),{opacity:0,x:-50,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 78%',toggleActions:'play none none none'}});
+  gsap.from(el.querySelector('.notify-form'),{opacity:0,x:50,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 78%',toggleActions:'play none none none'}});
+});
+
+/* CITY SELECT TOGGLE */
+document.querySelectorAll('.nf-city').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.nf-city').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+  });
+});
+
+/* MARQUEE SPEED */
+lenis.on('scroll',({velocity})=>{document.querySelector('.mtrack').style.animationDuration=Math.max(8,32/(1+Math.abs(velocity||0)*.2))+'s';});
+
+/* ANIMATED ROUTE MAP CANVAS */
+(function(){
+  const canvas=document.getElementById('route-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+
+  const cities=[
+    {name:'Casablanca', x:.14, y:.65, done:true},
+    {name:'Marrakech',  x:.18, y:.78, done:true},
+    {name:'Paris',      x:.38, y:.30, now:true},
+    {name:'Berlin',     x:.50, y:.20},
+    {name:'New York',   x:.68, y:.38},
+    {name:'Tokyo',      x:.90, y:.34},
+  ];
+
+  let W,H,animP=0,started=false;
+
+  function resize(){
+    const rect=canvas.getBoundingClientRect();
+    W=canvas.width=rect.width*devicePixelRatio;
+    H=canvas.height=rect.height*devicePixelRatio;
+    ctx.scale(devicePixelRatio,devicePixelRatio);
+  }
+
+  function pt(city){return{x:city.x*(W/devicePixelRatio),y:city.y*(H/devicePixelRatio)};}
+
+  function draw(prog){
+    const cW=W/devicePixelRatio,cH=H/devicePixelRatio;
+    ctx.clearRect(0,0,cW,cH);
+
+    /* grid */
+    ctx.strokeStyle='rgba(255,255,255,.025)';ctx.lineWidth=1;
+    for(let x=0;x<cW;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cH);ctx.stroke();}
+    for(let y=0;y<cH;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cW,y);ctx.stroke();}
+
+    const segs=cities.length-1;
+    const spp=1/segs;
+
+    /* route lines */
+    for(let i=0;i<segs;i++){
+      const sp=i*spp,ep=(i+1)*spp;
+      const segP=Math.max(0,Math.min(1,(prog-sp)/spp));
+      if(segP<=0)continue;
+      const a=pt(cities[i]),b=pt(cities[i+1]);
+      const ex=a.x+(b.x-a.x)*segP,ey=a.y+(b.y-a.y)*segP;
+      const active=cities[i].done||cities[i].now||cities[i+1].now;
+      ctx.save();
+      ctx.shadowColor=active?'#c9ab6e':'transparent';
+      ctx.shadowBlur=active?14:0;
+      ctx.strokeStyle=active?'#c9ab6e':'rgba(255,255,255,.12)';
+      ctx.lineWidth=active?1.8:1;
+      ctx.setLineDash([5,5]);
+      ctx.lineDashOffset=-Date.now()/60;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(ex,ey);ctx.stroke();
+      ctx.restore();
+    }
+
+    /* city nodes */
+    cities.forEach((city,i)=>{
+      const cityP=i/(cities.length-1);
+      if(cityP>prog+spp)return;
+      const nodeA=Math.min(1,(prog-cityP+spp)/spp*3);
+      const p=pt(city);
+      ctx.save();ctx.globalAlpha=nodeA;
+
+      if(city.now){
+        const pulse=.5+.5*Math.sin(Date.now()/350);
+        ctx.beginPath();ctx.arc(p.x,p.y,14+pulse*5,0,Math.PI*2);
+        ctx.strokeStyle='rgba(201,171,110,.2)';ctx.lineWidth=1;ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,city.now?6.5:(city.done?4.5:3),0,Math.PI*2);
+      ctx.fillStyle=city.done||city.now?'#c9ab6e':'rgba(255,255,255,.25)';
+      if(city.now){ctx.shadowColor='#c9ab6e';ctx.shadowBlur=18;}
+      ctx.fill();
+
+      ctx.font=`${city.now?'700':'400'} 10px "Space Mono",monospace`;
+      ctx.fillStyle=city.now?'#c9ab6e':(city.done?'rgba(243,241,237,.85)':'rgba(104,100,95,.9)');
+      ctx.shadowBlur=0;
+      ctx.fillText(city.name.toUpperCase(),p.x+14,p.y+4);
+      ctx.restore();
+    });
+  }
+
+  function start(){
+    if(started)return;started=true;
+    gsap.to({p:0},{p:1,duration:3.5,ease:'power2.inOut',onUpdate:function(){animP=this.targets()[0].p;}});
+  }
+
+  ScrollTrigger.create({trigger:'.route-wrap',start:'top 65%',onEnter:start});
+  resize();
+  window.addEventListener('resize',()=>{resize();});
+  (function loop(){draw(animP);requestAnimationFrame(loop);})();
+})();
+
+initMag();
+</script>
+</body>
+</html>

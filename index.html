@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MISHWAR STYLE — Fashion In Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#070707;--white:#f3f1ed;
+  --grey:#b5b1a9;--mid:#68645f;
+  --gold:#c9ab6e;
+  --glass:rgba(255,255,255,.035);--gb:rgba(255,255,255,.07);
+  --fd:'Bebas Neue',sans-serif;
+  --fs:'Cormorant Garamond',serif;
+  --fm:'Space Mono',monospace;
+  --expo:cubic-bezier(.16,1,.3,1);
+  --io:cubic-bezier(.76,0,.24,1);
+}
+html{scroll-behavior:auto}
+body{background:var(--black);color:var(--white);font-family:var(--fs);overflow-x:hidden;cursor:auto}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+
+/* GRAIN */
+#grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:10000;transition:width .08s linear}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:100000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.lb{font-family:var(--fd);font-size:clamp(3rem,10vw,8rem);letter-spacing:.35em;color:var(--white);margin-bottom:2.5rem;opacity:0;animation:fup .7s var(--expo) .2s forwards}
+.lb span{color:var(--gold)}
+.lbar{width:220px;height:1px;background:rgba(255,255,255,.08);margin:0 auto 1.5rem}
+.lfill{height:100%;background:var(--gold);width:0;animation:lf 1.8s var(--io) .3s forwards}
+.ltxt{font-family:var(--fm);font-size:.58rem;letter-spacing:.25em;color:var(--mid);text-transform:uppercase;opacity:0;animation:fin .5s ease .7s forwards}
+@keyframes fup{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes lf{to{width:100%}}
+@keyframes fin{to{opacity:1}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:padding .4s,background .4s}
+#nav.sc{padding:1rem 3rem;background:rgba(7,7,7,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--gb)}
+.nlogo{font-family:var(--fd);font-size:1.6rem;letter-spacing:.2em}
+.nlogo a{color:var(--white)}
+.nlogo a span{color:var(--gold)}
+.nlinks{display:flex;gap:2.5rem}
+.nlinks a{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);position:relative;transition:color .3s}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nlinks a:hover,.nlinks a.active{color:var(--white)}
+.nlinks a:hover::after,.nlinks a.active::after{width:100%}
+.nright{display:flex;align-items:center;gap:1.5rem}
+.ntag{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--gold);border:1px solid var(--gold);padding:.22rem .6rem}
+.ncart{font-family:var(--fm);font-size:.62rem;color:var(--white);background:none;border:1px solid var(--gb);padding:.5rem 1.1rem;cursor:pointer;transition:border-color .3s,color .3s}
+.ncart:hover{border-color:var(--gold);color:var(--gold)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;background:none;border:none;padding:4px}
+.hbg span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s,opacity .3s}
+
+/* MOBILE MENU */
+.mmenu{position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateX(100%);transition:transform .55s var(--io)}
+.mmenu.open{transform:translateX(0)}
+.mlinks{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.mlinks a{font-family:var(--fd);font-size:3.5rem;letter-spacing:.08em;color:var(--white);transition:color .3s}
+.mlinks a:hover{color:var(--gold)}
+.mfoot{position:absolute;bottom:3rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--mid);text-transform:uppercase}
+
+/* HERO */
+.hcontent{margin-top:-33vh}
+.hcta{margin-top:10rem}
+
+
+
+#hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#hcanvas{position:absolute;inset:0;width:100%;height:100%}
+.content{position:relative;z-index:2;text-align:center;padding:0 2rem;max-width:1000px;margin-top:-8vh}
+.hey{font-family:var(--fm);font-size:.6rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:1.8rem;opacity:0;transform:translateY(18px)}
+.htitle{font-family:var(--fd);font-size:clamp(4.5rem,13vw,12rem);line-height:.92;letter-spacing:.04em;margin-bottom:.5rem;overflow:visible;padding-bottom:.15em}
+.htitle .ln{display:block;opacity:0;transform:translateY(110%)}
+.htitle .sub{font-family:var(--fs);font-style:italic;font-weight:300;font-size:clamp(3rem,9vw,8.5rem);letter-spacing:.07em;color:var(--grey);display:block;opacity:0;transform:translateY(110%)}
+.hsub{font-family:var(--fm);font-size:.68rem;letter-spacing:.28em;color:var(--mid);text-transform:uppercase;margin:2rem 0 3rem;opacity:0;transform:translateY(18px)}
+.hcta{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(18px)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem;z-index:2;opacity:0}
+.scroll-hint span{font-family:var(--fm);font-size:.52rem;letter-spacing:.28em;color:var(--mid);text-transform:uppercase}
+.sline{width:1px;height:44px;background:linear-gradient(to bottom,var(--mid),transparent);animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.35}50%{opacity:1}}
+.hstat{position:absolute;bottom:4rem;z-index:2;display:flex;flex-direction:column;gap:.3rem;opacity:0}
+.hstat.l{left:3.5rem}.hstat.r{right:3.5rem;text-align:right}
+.snum{font-family:var(--fd);font-size:2rem;letter-spacing:.08em;line-height:1}
+.slbl{font-family:var(--fm);font-size:.52rem;letter-spacing:.22em;color:var(--mid);text-transform:uppercase}
+
+/* BUTTONS */
+.btn-p{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--black);background:var(--white);padding:1rem 2.8rem;border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .45s var(--io);z-index:0}
+.btn-p:hover::before{transform:translateX(0)}
+.btn-p span{position:relative;z-index:1}
+.btn-g{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:transparent;padding:1rem 2.8rem;border:1px solid var(--gb);cursor:pointer;transition:border-color .3s,color .3s}
+.btn-g:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MARQUEE */
+.marquee{overflow:hidden;background:var(--gold);padding:.8rem 0;white-space:nowrap}
+.mtrack{display:inline-flex;align-items:center;gap:2rem;animation:mq 32s linear infinite}
+.mtrack span{font-family:var(--fm);font-size:.62rem;letter-spacing:.22em;color:var(--black);text-transform:uppercase;flex-shrink:0}
+.mtrack .dot{font-size:.45rem}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* STATEMENT */
+#statement{padding:10rem 4rem;max-width:1100px;margin:0 auto}
+.stxt{font-family:var(--fs);font-size:clamp(1.7rem,3.5vw,3.2rem);font-weight:300;line-height:1.45;margin-bottom:4rem;letter-spacing:.015em}
+.stxt .w{display:inline-block;opacity:0;transform:translateY(28px);transition:opacity .55s,transform .55s}
+.stxt .w.vis{opacity:1;transform:none}
+.sdiv{width:55px;height:1px;background:var(--gold);margin-bottom:2.5rem}
+.smeta{display:flex;gap:4rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--mid);text-transform:uppercase}
+
+/* SECTION HEADERS */
+.sh{padding:6rem 4rem 3rem;display:flex;flex-direction:column;gap:.8rem}
+.sey{font-family:var(--fm);font-size:.58rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.stl{font-family:var(--fd);font-size:clamp(3rem,7vw,6.5rem);letter-spacing:.04em;line-height:1}
+
+/* PRODUCTS */
+#hcoll{padding-bottom:8rem}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 2px}
+.pcard{position:relative;background:#0e0e0e;transform-style:preserve-3d}
+.pimgw{position:relative;overflow:hidden;aspect-ratio:3/4}
+.pimg{transition:transform .75s var(--expo);will-change:transform}
+.pcard:hover .pimg{transform:scale(1.06)}
+.povl{position:absolute;inset:0;background:rgba(7,7,7,.52);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:2.2rem;gap:.8rem;opacity:0;transition:opacity .4s;backdrop-filter:blur(3px)}
+.pcard:hover .povl{opacity:1}
+.badd{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);background:var(--white);border:none;padding:.9rem 2.2rem;cursor:pointer;transform:translateY(12px);transition:transform .35s var(--expo),background .3s}
+.pcard:hover .badd{transform:translateY(0)}
+.badd:hover{background:var(--gold)}
+.bwish{font-family:var(--fm);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);background:none;border:none;cursor:pointer;transform:translateY(8px);transition:transform .35s var(--expo) .04s,color .3s}
+.pcard:hover .bwish{transform:translateY(0)}
+.bwish:hover{color:var(--gold)}
+.pbadge{position:absolute;top:1.5rem;left:1.5rem;font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:.28rem .65rem}
+.pinfo{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.6rem;border-top:1px solid var(--gb)}
+.pname{font-family:var(--fs);font-size:1rem;font-weight:300;letter-spacing:.03em}
+.pprice{font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;color:var(--gold)}
+.vaw{display:flex;justify-content:center;padding:4rem}
+
+/* DROPS PREVIEW */
+#hdrops{padding-bottom:8rem}
+.dprev{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:0 2px}
+.dpc{position:relative;overflow:hidden;aspect-ratio:3/4}
+.dpc img{transition:transform .85s var(--expo),filter .6s;filter:grayscale(25%)}
+.dpc:hover img{transform:scale(1.05);filter:grayscale(0%)}
+.dpi{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,7,.85) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem}
+.dpn{font-family:var(--fm);font-size:.52rem;letter-spacing:.28em;color:var(--gold);margin-bottom:.6rem;text-transform:uppercase}
+.dpt{font-family:var(--fd);font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.05em;line-height:1;margin-bottom:1rem}
+.dpl{font-family:var(--fm);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);transition:color .3s;display:inline-flex;align-items:center;gap:.5rem}
+.dpl:hover{color:var(--gold)}
+
+/* SIGNUP */
+#signup{padding:10rem 4rem;text-align:center;background:#0a0a0a;position:relative;overflow:hidden}
+#signup::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(ellipse,rgba(201,171,110,.05),transparent 68%);pointer-events:none}
+.sgey{font-family:var(--fm);font-size:.58rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem}
+.sgt{font-family:var(--fd);font-size:clamp(3rem,7vw,6rem);letter-spacing:.04em;margin-bottom:1.5rem}
+.sgd{font-family:var(--fs);font-style:italic;font-size:1.15rem;font-weight:300;color:var(--grey);margin-bottom:3rem}
+.sgf{display:flex;justify-content:center;max-width:500px;margin:0 auto}
+.sgi{flex:1;background:var(--glass);border:1px solid var(--gb);border-right:none;color:var(--white);font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;padding:1rem 1.5rem;outline:none;transition:border-color .3s}
+.sgi:focus{border-color:var(--gold)}.sgi::placeholder{color:var(--mid)}
+.sgf .btn-p{border:1px solid var(--white)}
+
+/* FOOTER */
+#foot{padding:6rem 4rem 3rem;border-top:1px solid var(--gb)}
+.ftop{display:flex;justify-content:space-between;align-items:center;margin-bottom:5rem}
+.fbrand{font-family:var(--fd);font-size:clamp(3.5rem,9vw,8rem);letter-spacing:.15em;color:rgba(255,255,255,.055);line-height:1}
+.ftag{font-family:var(--fs);font-style:italic;font-size:1.15rem;color:var(--mid)}
+.flinks{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-bottom:5rem}
+.fcol{display:flex;flex-direction:column;gap:1rem}
+.fcol h4{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.fcol a{font-family:var(--fs);font-size:1rem;font-weight:300;transition:color .3s}
+.fcol a:hover{color:var(--gold)}
+.fbot{display:flex;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--gb);font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;color:var(--mid);text-transform:uppercase}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  #nav{padding:1.2rem 1.5rem}#nav.sc{padding:1rem 1.5rem}
+  .nlinks,.nright{display:none}.hbg{display:flex}
+  .htitle{font-size:clamp(3rem,15vw,6rem)}
+  .hstat{display:none}.hcta{flex-direction:column;align-items:center}
+  .sh{padding:4rem 1.5rem 2rem}
+  #statement{padding:6rem 1.5rem}
+  .smeta{flex-direction:column;gap:.8rem}
+  .pgrid{grid-template-columns:1fr}
+  .dprev{grid-template-columns:1fr}
+  #signup{padding:6rem 1.5rem}
+  .sgf{flex-direction:column}.sgi{border-right:1px solid var(--gb);border-bottom:none}
+  #foot{padding:4rem 1.5rem 2rem}
+  .ftop{flex-direction:column;align-items:flex-start;gap:1rem}
+  .flinks{grid-template-columns:1fr 1fr;gap:2rem}
+  .fbot{flex-direction:column;gap:.5rem}
+
+
+  
+}
+@media(max-width:480px){.flinks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div style="text-align:center">
+    <div class="lb">MISHWAR<span>&nbsp;STYLE</span></div>
+    <div class="lbar"><div class="lfill"></div></div>
+    <div class="ltxt">Loading Experience — SS 2025</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="prog"></div>
+
+<!-- GRAIN -->
+<canvas id="grain"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nlogo"><a href="index.html">MISHWAR <span>STYLE</span></a></div>
+  <div class="nlinks">
+    <a href="drops.html">Drops</a>
+    <a href="collection.html">Collection</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="route.html">Route</a>
+  </div>
+  <div class="nright">
+    <span class="ntag">SS 25</span>
+    <button class="ncart" id="cartBtn">Bag (0)</button>
+  </div>
+  <button class="hbg" id="hbg"><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu">
+  <div class="mlinks">
+    <a href="drops.html">Drops</a>
+    <a href="collection.html">Collection</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="route.html">Route</a>
+  </div>
+  <div class="mfoot">Mishwar Style — SS 2025</div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hcanvas"></canvas>
+  <div class="hcontent">
+    <div class="hey">SS 2025 — Tangier</div>
+    <h1 class="htitle">
+      <span class="ln">MISHWAR</span>
+      <span class="sub">Style</span>
+    </h1>
+    <p class="hsub"></p>
+    <div class="hcta">
+      <a href="collection.html" class="btn-p magnetic"><span>Explore Collection</span></a>
+      <a href="drops.html" class="btn-g magnetic">Current Drop</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="sline"></div>
+  </div>
+  <div class="hstat l"><span class="snum">04</span><span class="slbl">Collections</span></div>
+  <div class="hstat r"><span class="snum">24H</span><span class="slbl">Drop Window</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mtrack">
+    <span>LIMITED DROPS</span><span class="dot">✦</span>
+    <span>MOVING CULTURE</span><span class="dot">✦</span>
+    <span>STREETWEAR WITHOUT BORDERS</span><span class="dot">✦</span>
+    <span>CASABLANCA NIGHTS</span><span class="dot">✦</span>
+    <span>DESERT MOTION</span><span class="dot">✦</span>
+    <span>MISHWAR STYLE</span><span class="dot">✦</span>
+    <span>MIDNIGHT ROUTE</span><span class="dot">✦</span>
+    <span>LIMITED DROPS</span><span class="dot">✦</span>
+    <span>MOVING CULTURE</span><span class="dot">✦</span>
+    <span>STREETWEAR WITHOUT BORDERS</span><span class="dot">✦</span>
+    <span>CASABLANCA NIGHTS</span><span class="dot">✦</span>
+    <span>DESERT MOTION</span><span class="dot">✦</span>
+    <span>MISHWAR STYLE</span><span class="dot">✦</span>
+    <span>MIDNIGHT ROUTE</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section id="statement">
+  <p class="stxt" id="stxt">We are not a store. We are a movement. A caravan of culture rolling city to city, dropping exclusive pieces that vanish as fast as we appear. This is Mishwar Style.</p>
+  <div class="sdiv"></div>
+  <div class="smeta">
+    <span>Est. 2022</span>
+    <span>Casablanca → Global</span>
+    <span>6 Drops / Year</span>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="hcoll">
+  <div class="sh">
+    <div class="sey">Featured Pieces</div>
+    <h2 class="stl">The Collection</h2>
+  </div>
+  <div class="pgrid">
+    <div class="pcard" data-tilt>
+      <div class="pimgw">
+        <img src="assets/images/hoodie-1.jpg" alt="Desert Drift Hoodie" class="pimg"/>
+        <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+        <div class="pbadge">New</div>
+      </div>
+      <div class="pinfo"><span class="pname">Desert Drift Hoodie</span><span class="pprice">€280</span></div>
+    </div>
+    <div class="pcard" data-tilt>
+      <div class="pimgw">
+        <img src="assets/images/jacket-1.jpg" alt="Urban Nomad Jacket" class="pimg"/>
+        <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+        <div class="pbadge">Drop</div>
+      </div>
+      <div class="pinfo"><span class="pname">Urban Nomad Jacket</span><span class="pprice">€490</span></div>
+    </div>
+    <div class="pcard" data-tilt>
+      <div class="pimgw">
+        <img src="assets/images/tee-1.jpg" alt="Midnight Tee" class="pimg"/>
+        <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+        <div class="pbadge">Limited</div>
+      </div>
+      <div class="pinfo"><span class="pname">Midnight Oversized Tee</span><span class="pprice">€175</span></div>
+    </div>
+  </div>
+  <div class="vaw"><a href="collection.html" class="btn-g magnetic">View Full Collection</a></div>
+</section>
+
+<!-- DROPS PREVIEW -->
+<section id="hdrops">
+  <div class="sh">
+    <div class="sey">Exclusive Releases</div>
+    <h2 class="stl">Collections</h2>
+  </div>
+  <div class="dprev">
+    <div class="dpc">
+      <img src="assets/images/drop-casablanca.jpg" alt="Casablanca Nights"/>
+      <div class="dpi">
+        <span class="dpn">01 — Sold Out</span>
+        <h3 class="dpt">Casablanca Nights</h3>
+        <a href="drops.html" class="dpl">View Lookbook →</a>
+      </div>
+    </div>
+    <div class="dpc">
+      <img src="assets/images/drop-urban.jpg" alt="Urban Nomad"/>
+      <div class="dpi">
+        <span class="dpn">03 — Available</span>
+        <h3 class="dpt">Urban Nomad</h3>
+        <a href="drops.html" class="dpl">Shop Now →</a>
+      </div>
+    </div>
+  </div>
+  <div class="vaw"><a href="drops.html" class="btn-g magnetic">All Drops</a></div>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+  <div class="sgey">Never Miss a Drop</div>
+  <h2 class="sgt">Join the Caravan</h2>
+  <p class="sgd">Be the first to know when Mishwar pulls up to your city.</p>
+  <form class="sgf" onsubmit="return false;">
+    <input type="email" placeholder="your@email.com" class="sgi"/>
+    <button type="submit" class="btn-p magnetic"><span>Join</span></button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer id="foot">
+  <div class="ftop">
+    <div class="fbrand">MISHWAR</div>
+    <div class="ftag">Fashion In Motion</div>
+  </div>
+  <div class="flinks">
+    <div class="fcol">
+      <h4>Drops</h4>
+      <a href="drops.html">Casablanca Nights</a>
+      <a href="drops.html">Desert Motion</a>
+      <a href="drops.html">Urban Nomad</a>
+      <a href="drops.html">Midnight Route</a>
+    </div>
+    <div class="fcol">
+      <h4>Navigate</h4>
+      <a href="collection.html">Collection</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="route.html">Route</a>
+      <a href="drops.html">Drops</a>
+    </div>
+    <div class="fcol">
+      <h4>Social</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 Mishwar Style</span>
+    <span>Casablanca → Global</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================
+   MISHWAR STYLE — index.html JS
+   ============================================ */
+
+/* ── DISMISS LOADER ── */
+/* Works whether CDN scripts load or not — fires after 2s max */
+function dismissLoader() {
+  var loader = document.getElementById('loader');
+  if (!loader || loader.dataset.dismissed) return;
+  loader.dataset.dismissed = '1';
+  if (typeof gsap !== 'undefined') {
+    gsap.to(loader, {yPercent: -100, duration: 1, ease: 'expo.inOut', onComplete: function(){
+      loader.style.display = 'none';
+      safeHeroIn();
+    }});
+  } else {
+    loader.style.transition = 'transform 0.8s ease';
+    loader.style.transform = 'translateY(-100%)';
+    setTimeout(function(){ loader.style.display = 'none'; safeHeroIn(); }, 850);
+  }
+}
+
+/* Trigger: whichever comes first — DOMContentLoaded + 2s, or window.load + 300ms */
+var loaderTimer = setTimeout(dismissLoader, 2200);
+window.addEventListener('load', function() {
+  clearTimeout(loaderTimer);
+  setTimeout(dismissLoader, 300);
+});
+
+/* ── GRAIN ── */
+(function(){
+  var c = document.getElementById('grain');
+  if (!c) return;
+  var x = c.getContext('2d');
+  function rs(){ c.width = innerWidth; c.height = innerHeight; }
+  function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    var id = x.createImageData(c.width,c.height), d = id.data;
+    for (var i=0; i<d.length; i+=4){ var v=Math.random()*255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=36; }
+    x.putImageData(id,0,0);
+    setTimeout(function(){ requestAnimationFrame(draw); }, 55);
+  }
+  window.addEventListener('resize', rs); rs(); draw();
+})();
+
+/* ── LENIS SMOOTH SCROLL ── */
+var lenis;
+if (typeof Lenis !== 'undefined') {
+  lenis = new Lenis({duration:1.35, easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));}, smoothTouch:false});
+  (function rf(t){ lenis.raf(t); requestAnimationFrame(rf); })(0);
+  if (typeof ScrollTrigger !== 'undefined') {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  lenis.on('scroll', function(e){
+    var p = document.getElementById('prog');
+    if (p) p.style.width = (e.progress*100)+'%';
+  });
+}
+
+/* ── NAV SCROLL ── */
+if (typeof ScrollTrigger !== 'undefined') {
+  ScrollTrigger.create({
+    start:'top -80',
+    onEnter: function(){ document.getElementById('nav').classList.add('sc'); },
+    onLeaveBack: function(){ document.getElementById('nav').classList.remove('sc'); }
+  });
+}
+
+/* ── HAMBURGER ── */
+(function(){
+  var h = document.getElementById('hbg'), m = document.getElementById('mmenu');
+  var open = false;
+  h.addEventListener('click', function(){
+    open = !open;
+    m.classList.toggle('open', open);
+    var s = h.querySelectorAll('span');
+    if (typeof gsap !== 'undefined') {
+      open
+        ? (gsap.to(s[0],{rotate:45,y:3,duration:.3}), gsap.to(s[1],{rotate:-45,y:-3,duration:.3}))
+        : gsap.to(s,{rotate:0,y:0,duration:.3});
+    }
+  });
+  m.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      open = false; m.classList.remove('open');
+      if (typeof gsap !== 'undefined') gsap.to(h.querySelectorAll('span'),{rotate:0,y:0,duration:.3});
+    });
+  });
+})();
+
+/* ── THREE.JS HERO ── */
+(function(){
+  if (typeof THREE === 'undefined') return;
+  var canvas = document.getElementById('hcanvas');
+  var R = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  R.setSize(innerWidth, innerHeight);
+  var S = new THREE.Scene();
+  var C = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, .1, 100);
+  C.position.z = 5;
+  var gM = new THREE.MeshStandardMaterial({color:0xc9ab6e, metalness:.85, roughness:.15});
+  var wM = new THREE.MeshBasicMaterial({color:0xffffff, wireframe:true, opacity:.055, transparent:true});
+  var geos = [
+    new THREE.TorusGeometry(.65,.16,18,64),
+    new THREE.OctahedronGeometry(.55,0),
+    new THREE.TorusGeometry(.42,.11,14,44),
+    new THREE.IcosahedronGeometry(.42,0),
+    new THREE.TorusKnotGeometry(.38,.1,90,14),
+    new THREE.OctahedronGeometry(.38,1)
+  ];
+  var pts = [[-3.8,1.6,-1.2],[3.4,-1.4,-.6],[-2.6,-2.2,-2.2],[3,-2,-1.6],[-1.2,2.8,-1.2],[3.8,.6,-2.2]];
+  var obs = [];
+  geos.forEach(function(g,i){
+    var m = new THREE.Mesh(g, i%2===0 ? gM : wM);
+    m.position.set(pts[i][0], pts[i][1], pts[i][2]);
+    m.userData = {rx:(Math.random()-.5)*.007, ry:(Math.random()-.5)*.011, fs:.28+Math.random()*.55, fo:Math.random()*Math.PI*2, by:pts[i][1]};
+    S.add(m); obs.push(m);
+  });
+  var pa = new Float32Array(250*3);
+  for(var i=0;i<250;i++){ pa[i*3]=(Math.random()-.5)*16; pa[i*3+1]=(Math.random()-.5)*12; pa[i*3+2]=(Math.random()-.5)*8-3; }
+  var bg = new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.BufferAttribute(pa,3));
+  S.add(new THREE.Points(bg, new THREE.PointsMaterial({color:0xc9ab6e, size:.022, transparent:true, opacity:.45})));
+  S.add(new THREE.AmbientLight(0xffffff,.25));
+  var pl = new THREE.PointLight(0xc9ab6e,2.2,12);
+  pl.position.set(3,3,3); S.add(pl);
+  S.add(new THREE.PointLight(0x7799ff,.8,12));
+  var mx=0, my=0;
+  document.addEventListener('mousemove', function(e){ mx=(e.clientX/innerWidth-.5)*2; my=(e.clientY/innerHeight-.5)*2; });
+  var clk = new THREE.Clock();
+  (function anim(){
+    requestAnimationFrame(anim);
+    var t = clk.getElapsedTime();
+    obs.forEach(function(o){ o.rotation.x+=o.userData.rx; o.rotation.y+=o.userData.ry; o.position.y=o.userData.by+Math.sin(t*o.userData.fs+o.userData.fo)*.2; });
+    C.position.x += (mx*.55-C.position.x)*.03;
+    C.position.y += (-my*.32-C.position.y)*.03;
+    C.lookAt(S.position);
+    pl.position.x = Math.sin(t*.5)*4.5;
+    pl.position.y = Math.cos(t*.42)*3.5;
+    R.render(S,C);
+  })();
+  window.addEventListener('resize', function(){ C.aspect=innerWidth/innerHeight; C.updateProjectionMatrix(); R.setSize(innerWidth,innerHeight); });
+})();
+
+/* ── HERO IN ── */
+function safeHeroIn() {
+  if (typeof gsap === 'undefined') {
+    /* Fallback: show content without animation */
+    document.querySelectorAll('.hey,.htitle .ln,.htitle .sub,.hsub,.hcta,.scroll-hint,.hstat').forEach(function(el){
+      el.style.opacity='1'; el.style.transform='none';
+    });
+    initScrollAnims();
+    return;
+  }
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.to('.hey',           {opacity:1, y:0,       duration:.9},  .1)
+    .to('.htitle .ln',    {opacity:1, yPercent:0, duration:1.3, stagger:.18}, .3)
+    .to('.htitle .sub',   {opacity:1, yPercent:0, duration:1.2}, .55)
+    .to('.hsub',          {opacity:1, y:0,        duration:.9},  .75)
+    .to('.hcta',          {opacity:1, y:0,        duration:.9},  .95)
+    .to('.scroll-hint',   {opacity:1, duration:.8}, 1.2)
+    .to('.hstat',         {opacity:1, y:0,        duration:.8, stagger:.15}, 1.3);
+  initMag();
+  initScrollAnims();
+}
+
+/* ── MAGNETIC ── */
+function initMag() {
+  if (typeof gsap === 'undefined') return;
+  document.querySelectorAll('.magnetic').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      gsap.to(el, {x:(e.clientX-(r.left+r.width/2))*.28, y:(e.clientY-(r.top+r.height/2))*.28, duration:.4, ease:'power2.out'});
+    });
+    el.addEventListener('mouseleave', function(){ gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}); });
+  });
+}
+
+/* ── SCROLL ANIMATIONS ── */
+function initScrollAnims() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  /* Statement word split */
+  var se = document.getElementById('stxt');
+  if (se) {
+    se.innerHTML = se.textContent.split(' ').map(function(w){ return '<span class="w">'+w+'</span>'; }).join(' ');
+    gsap.to(se.querySelectorAll('.w'), {opacity:1,y:0,duration:.65,stagger:.042,ease:'expo.out',
+      scrollTrigger:{trigger:se, start:'top 74%', toggleActions:'play none none reverse'}});
+  }
+
+  gsap.utils.toArray('.stl').forEach(function(el){
+    gsap.from(el,{opacity:0,y:55,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 82%',toggleActions:'play none none reverse'}});
+  });
+  gsap.utils.toArray('.sey').forEach(function(el){
+    gsap.from(el,{opacity:0,y:18,duration:.8,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 86%',toggleActions:'play none none reverse'}});
+  });
+  gsap.utils.toArray('.pcard').forEach(function(c,i){
+    gsap.from(c,{opacity:0,y:55,duration:1.1,delay:(i%3)*.1,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 87%',toggleActions:'play none none none'}});
+  });
+  gsap.utils.toArray('.dpc').forEach(function(c,i){
+    gsap.from(c,{opacity:0,y:40,duration:1,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 87%',toggleActions:'play none none none'}});
+  });
+  gsap.from('.sgt',{opacity:0,y:45,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#signup',start:'top 76%',toggleActions:'play none none none'}});
+  gsap.from('.sgd,.sgf',{opacity:0,y:28,duration:1,delay:.25,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#signup',start:'top 76%',toggleActions:'play none none none'}});
+  gsap.from('.smeta span',{opacity:0,y:14,duration:.6,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.smeta',start:'top 87%',toggleActions:'play none none none'}});
+  gsap.from('.fbrand',{opacity:0,y:35,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#foot',start:'top 82%',toggleActions:'play none none none'}});
+  gsap.to('.hcontent',{yPercent:28,opacity:.25,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hstat.l',{y:-10,repeat:-1,yoyo:true,duration:3.2,ease:'sine.inOut',delay:.5});
+  gsap.to('.hstat.r',{y:-10,repeat:-1,yoyo:true,duration:3.8,ease:'sine.inOut',delay:1.1});
+}
+
+/* ── TILT ── */
+document.querySelectorAll('[data-tilt]').forEach(function(el){
+  if (typeof gsap === 'undefined') return;
+  el.addEventListener('mousemove', function(e){
+    var r = el.getBoundingClientRect();
+    gsap.to(el,{rotateY:((e.clientX-r.left)/r.width-.5)*9, rotateX:-(((e.clientY-r.top)/r.height-.5)*9), transformPerspective:900, duration:.4, ease:'power2.out'});
+  });
+  el.addEventListener('mouseleave', function(){ gsap.to(el,{rotateY:0,rotateX:0,duration:.75,ease:'elastic.out(1,.5)'}); });
+});
+
+/* ── MARQUEE SPEED ── */
+if (lenis) {
+  lenis.on('scroll', function(e){
+    var t = document.querySelector('.mtrack');
+    if (t) t.style.animationDuration = Math.max(8, 32/(1+Math.abs(e.velocity||0)*.2))+'s';
+  });
+}
+
+/* ── CART ── */
+var cc = 0;
+document.querySelectorAll('.badd').forEach(function(btn){
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var orig = btn.textContent;
+    btn.textContent = 'Added ✓'; btn.style.background = 'var(--gold)';
+    setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; }, 1600);
+    cc++;
+    var cb = document.getElementById('cartBtn');
+    cb.textContent = 'Bag ('+cc+')';
+    if (typeof gsap !== 'undefined') gsap.fromTo(cb,{scale:1.14},{scale:1,duration:.32,ease:'back.out'});
+  });
+});
+
+/* ── SMOOTH ANCHOR ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    if (lenis) lenis.scrollTo(t,{offset:-80,duration:1.5});
+    else t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>

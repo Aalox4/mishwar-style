@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MISHWAR STYLE — Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#070707;--white:#f3f1ed;--grey:#b5b1a9;--mid:#68645f;
+  --gold:#c9ab6e;--glass:rgba(255,255,255,.035);--gb:rgba(255,255,255,.07);
+  --fd:'Bebas Neue',sans-serif;--fs:'Cormorant Garamond',serif;--fm:'Space Mono',monospace;
+  --expo:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.76,0,.24,1);
+}
+html{scroll-behavior:auto}
+body{background:var(--black);color:var(--white);font-family:var(--fs);overflow-x:hidden;cursor:auto}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:10000}
+
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:padding .4s,background .4s}
+#nav.sc{padding:1rem 3rem;background:rgba(7,7,7,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--gb)}
+.nlogo{font-family:var(--fd);font-size:1.6rem;letter-spacing:.2em}
+.nlogo a{color:var(--white)}.nlogo a span{color:var(--gold)}
+.nlinks{display:flex;gap:2.5rem}
+.nlinks a{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);position:relative;transition:color .3s;cursor:pointer}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nlinks a:hover,.nlinks a.active{color:var(--white)}
+.nlinks a:hover::after,.nlinks a.active::after{width:100%}
+.nright{display:flex;align-items:center;gap:1.5rem}
+.ntag{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--gold);border:1px solid var(--gold);padding:.22rem .6rem}
+.ncart{font-family:var(--fm);font-size:.62rem;color:var(--white);background:none;border:1px solid var(--gb);padding:.5rem 1.1rem;cursor:pointer;transition:border-color .3s,color .3s}
+.ncart:hover{border-color:var(--gold);color:var(--gold)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hbg span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s}
+.mmenu{position:fixed;inset:0;background:var(--black);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateX(100%);transition:transform .55s var(--io)}
+.mmenu.open{transform:translateX(0)}
+.mlinks{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.mlinks a{font-family:var(--fd);font-size:3.5rem;letter-spacing:.08em;transition:color .3s;cursor:pointer}
+.mlinks a:hover{color:var(--gold)}
+.mfoot{position:absolute;bottom:3rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--mid)}
+
+/* PAGE HERO */
+.page-hero{padding:10rem 4rem 5.5rem;border-bottom:1px solid var(--gb);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,171,110,.06),transparent 58%)}
+.ph-ey{font-family:var(--fm);font-size:.58rem;letter-spacing:.38em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem}
+.ph-title{font-family:var(--fd);font-size:clamp(4rem,11vw,10rem);letter-spacing:.04em;line-height:.9;margin-bottom:2.2rem}
+.ph-row{display:flex;justify-content:space-between;align-items:flex-end}
+.ph-sub{font-family:var(--fs);font-style:italic;font-size:1.1rem;font-weight:300;color:var(--grey);max-width:450px;line-height:1.65}
+.ph-count{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;color:var(--mid);text-align:right}
+.ph-count strong{font-family:var(--fd);font-size:2.5rem;letter-spacing:.06em;color:var(--white);display:block;line-height:1}
+
+/* FILTER */
+.fbar{display:flex;border-bottom:1px solid var(--gb);padding:0 4rem;overflow-x:auto}
+.fbtn{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);background:none;border:none;padding:1.3rem 2rem;cursor:pointer;transition:color .3s;border-bottom:2px solid transparent;white-space:nowrap;position:relative;bottom:-1px}
+.fbtn:hover{color:var(--white)}
+.fbtn.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* BUTTONS */
+.btn-p{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--black);background:var(--white);padding:1rem 2.8rem;border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .45s var(--io);z-index:0}
+.btn-p:hover::before{transform:translateX(0)}
+.btn-p span{position:relative;z-index:1}
+.btn-g{display:inline-block;font-family:var(--fm);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:transparent;padding:1rem 2.8rem;border:1px solid var(--gb);cursor:pointer;transition:border-color .3s,color .3s}
+.btn-g:hover{border-color:var(--gold);color:var(--gold)}
+
+/* PRODUCTS */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;margin-bottom:6rem}
+.pcard{position:relative;background:#0e0e0e;cursor:pointer;transform-style:preserve-3d}
+.pcard--w{grid-column:span 2}
+.pimgw{position:relative;overflow:hidden;aspect-ratio:3/4}
+.pcard--w .pimgw{aspect-ratio:16/9}
+.pimg{transition:transform .75s var(--expo);will-change:transform}
+.pcard:hover .pimg{transform:scale(1.06)}
+.povl{position:absolute;inset:0;background:rgba(7,7,7,.52);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:2.2rem;gap:.8rem;opacity:0;transition:opacity .4s;backdrop-filter:blur(3px)}
+.pcard:hover .povl{opacity:1}
+.badd{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);background:var(--white);border:none;padding:.9rem 2.2rem;cursor:pointer;transform:translateY(12px);transition:transform .35s var(--expo),background .3s}
+.pcard:hover .badd{transform:translateY(0)}
+.badd:hover{background:var(--gold)}
+.bwish{font-family:var(--fm);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);background:none;border:none;cursor:pointer;transform:translateY(8px);transition:transform .35s var(--expo) .04s,color .3s}
+.pcard:hover .bwish{transform:translateY(0)}
+.bwish:hover{color:var(--gold)}
+.pbadge{position:absolute;top:1.5rem;left:1.5rem;font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:.28rem .65rem}
+.pinfo{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.6rem;border-top:1px solid var(--gb)}
+.pname{font-family:var(--fs);font-size:1rem;font-weight:300;letter-spacing:.03em}
+.pprice{font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;color:var(--gold)}
+.snote{text-align:center;padding:2rem 4rem 6rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.2em;color:var(--mid);text-transform:uppercase}
+.snote a{color:var(--gold);cursor:pointer}
+
+/* MARQUEE */
+.marquee{overflow:hidden;background:var(--gold);padding:.8rem 0;white-space:nowrap}
+.mtrack{display:inline-flex;align-items:center;gap:2rem;animation:mq 32s linear infinite}
+.mtrack span{font-family:var(--fm);font-size:.62rem;letter-spacing:.22em;color:var(--black);text-transform:uppercase;flex-shrink:0}
+.mtrack .dot{font-size:.45rem}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* FOOTER */
+#foot{padding:5rem 4rem 3rem;border-top:1px solid var(--gb)}
+.ftop{display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem}
+.fbrand{font-family:var(--fd);font-size:clamp(3rem,8vw,7rem);letter-spacing:.15em;color:rgba(255,255,255,.055);line-height:1}
+.ftag{font-family:var(--fs);font-style:italic;font-size:1.1rem;color:var(--mid)}
+.flinks{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-bottom:4rem}
+.fcol{display:flex;flex-direction:column;gap:1rem}
+.fcol h4{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.fcol a{font-family:var(--fs);font-size:1rem;font-weight:300;transition:color .3s;cursor:pointer}
+.fcol a:hover{color:var(--gold)}
+.fbot{display:flex;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--gb);font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;color:var(--mid);text-transform:uppercase}
+
+@media(max-width:1024px){.pgrid{grid-template-columns:repeat(2,1fr)}.pcard--w{grid-column:span 2}}
+@media(max-width:768px){
+  #nav{padding:1.2rem 1.5rem}#nav.sc{padding:1rem 1.5rem}
+  .nlinks,.nright{display:none}.hbg{display:flex}
+  .page-hero{padding:9rem 1.5rem 4rem}
+  .ph-row{flex-direction:column;gap:1.5rem;align-items:flex-start}
+  .fbar{padding:0 1.5rem}
+  .pgrid{grid-template-columns:1fr}.pcard--w{grid-column:span 1}.pcard--w .pimgw{aspect-ratio:3/4}
+  #foot{padding:4rem 1.5rem 2rem}.ftop{flex-direction:column;align-items:flex-start;gap:1rem}
+  .flinks{grid-template-columns:1fr 1fr;gap:2rem}.fbot{flex-direction:column;gap:.5rem}
+}
+@media(max-width:480px){.flinks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="grain"></canvas>
+<div id="prog"></div>
+<nav id="nav">
+  <div class="nlogo"><a href="index.html">MISHWAR <span>STYLE</span></a></div>
+  <div class="nlinks">
+    <a href="drops.html">Drops</a>
+    <a href="collection.html" class="active">Collection</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="route.html">Route</a>
+  </div>
+  <div class="nright">
+    <span class="ntag">SS 25</span>
+    <button class="ncart" id="cartBtn">Bag (0)</button>
+  </div>
+  <div class="hbg" id="hbg"><span></span><span></span></div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <div class="mlinks">
+    <a href="drops.html">Drops</a><a href="collection.html">Collection</a>
+    <a href="lookbook.html">Lookbook</a><a href="route.html">Route</a>
+  </div>
+  <div class="mfoot">Mishwar Style — SS 2025</div>
+</div>
+
+<div class="page-hero">
+  <div class="ph-ey">SS 2025</div>
+  <h1 class="ph-title">COLLECTION</h1>
+  <div class="ph-row">
+    <p class="ph-sub">Pieces built for movement. Designed for those who carry culture wherever they go. Every garment a chapter of the journey.</p>
+    <div class="ph-count"><strong>18</strong>Pieces Available</div>
+  </div>
+</div>
+
+<div class="fbar">
+  <button class="fbtn active" data-f="all">All</button>
+  <button class="fbtn" data-f="hoodies">Hoodies</button>
+  <button class="fbtn" data-f="jackets">Jackets</button>
+  <button class="fbtn" data-f="tees">Tees</button>
+  <button class="fbtn" data-f="pants">Pants</button>
+  <button class="fbtn" data-f="knitwear">Knitwear</button>
+</div>
+
+<div class="pgrid" id="pgrid">
+  <div class="pcard" data-tilt data-cat="hoodies">
+    <div class="pimgw"><img src="assets/images/hoodie-1.jpg" alt="Desert Drift Hoodie" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+    <div class="pbadge">New</div></div>
+    <div class="pinfo"><span class="pname">Desert Drift Hoodie</span><span class="pprice">€280</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="jackets">
+    <div class="pimgw"><img src="assets/images/jacket-1.jpg" alt="Urban Nomad Jacket" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+    <div class="pbadge">Drop</div></div>
+    <div class="pinfo"><span class="pname">Urban Nomad Jacket</span><span class="pprice">€490</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="tees">
+    <div class="pimgw"><img src="assets/images/tee-1.jpg" alt="Midnight Tee" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+    <div class="pbadge">Limited</div></div>
+    <div class="pinfo"><span class="pname">Midnight Oversized Tee</span><span class="pprice">€175</span></div>
+  </div>
+  <div class="pcard pcard--w" data-tilt data-cat="jackets">
+    <div class="pimgw"><img src="assets/images/coat-1.jpg" alt="Nomad Coat" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+    <div class="pbadge">Campaign</div></div>
+    <div class="pinfo"><span class="pname">Mishwar Statement Coat</span><span class="pprice">€790</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="knitwear">
+    <div class="pimgw"><img src="assets/images/knit-1.jpg" alt="Dunes Knit" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div></div>
+    <div class="pinfo"><span class="pname">Dunes Knit Sweater</span><span class="pprice">€245</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="pants">
+    <div class="pimgw"><img src="assets/images/cargo-1.jpg" alt="Route Cargo" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div></div>
+    <div class="pinfo"><span class="pname">Route Cargo Pants</span><span class="pprice">€320</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="hoodies">
+    <div class="pimgw"><img src="assets/images/hoodie-2.jpg" alt="Midnight Hoodie" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div></div>
+    <div class="pinfo"><span class="pname">Midnight Wash Hoodie</span><span class="pprice">€260</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="tees">
+    <div class="pimgw"><img src="assets/images/tee-2.jpg" alt="Caravan Tee" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div></div>
+    <div class="pinfo"><span class="pname">Caravan Graphic Tee</span><span class="pprice">€145</span></div>
+  </div>
+  <div class="pcard" data-tilt data-cat="knitwear">
+    <div class="pimgw"><img src="assets/images/cardigan-1.jpg" alt="Open Cardigan" class="pimg"/>
+    <div class="povl"><button class="badd magnetic">+ Add to Bag</button><button class="bwish">♡ Wishlist</button></div>
+    <div class="pbadge">New</div></div>
+    <div class="pinfo"><span class="pname">Mishwar Open Cardigan</span><span class="pprice">€310</span></div>
+  </div>
+</div>
+
+<div class="snote">All prices include VAT · Free shipping over €200 · <a href="#">Size Guide</a></div>
+
+<div class="marquee"><div class="mtrack">
+  <span>DESERT DRIFT</span><span class="dot">✦</span><span>URBAN NOMAD</span><span class="dot">✦</span>
+  <span>MISHWAR STYLE</span><span class="dot">✦</span><span>CASABLANCA NIGHTS</span><span class="dot">✦</span>
+  <span>FASHION IN MOTION</span><span class="dot">✦</span><span>DESERT MOTION</span><span class="dot">✦</span>
+  <span>DESERT DRIFT</span><span class="dot">✦</span><span>URBAN NOMAD</span><span class="dot">✦</span>
+  <span>MISHWAR STYLE</span><span class="dot">✦</span><span>CASABLANCA NIGHTS</span><span class="dot">✦</span>
+  <span>FASHION IN MOTION</span><span class="dot">✦</span><span>DESERT MOTION</span><span class="dot">✦</span>
+</div></div>
+
+<footer id="foot">
+  <div class="ftop"><div class="fbrand">MISHWAR</div><div class="ftag">Fashion In Motion</div></div>
+  <div class="flinks">
+    <div class="fcol"><h4>Collection</h4><a href="#">Hoodies</a><a href="#">Jackets</a><a href="#">Tees</a><a href="#">Pants</a></div>
+    <div class="fcol"><h4>Navigate</h4><a href="drops.html">Drops</a><a href="lookbook.html">Lookbook</a><a href="route.html">Route</a><a href="index.html">Home</a></div>
+    <div class="fcol"><h4>Social</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Pinterest</a><a href="#">Newsletter</a></div>
+  </div>
+  <div class="fbot"><span>© 2025 Mishwar Style</span><span>Casablanca → Global</span></div>
+</footer>
+
+<script>
+(function(){const c=document.getElementById('grain'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight;}function draw(){x.clearRect(0,0,c.width,c.height);const id=x.createImageData(c.width,c.height),d=id.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=36;}x.putImageData(id,0,0);setTimeout(()=>requestAnimationFrame(draw),55);}window.addEventListener('resize',rs);rs();draw();})();
+/* Hide loader instantly on sub-pages */
+(function(){
+  var L=document.getElementById('loader');
+  if(L) L.style.display='none';
+})();
+const lenis=new Lenis({duration:1.35,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothTouch:false});
+(function rf(t){lenis.raf(t);requestAnimationFrame(rf);})(0);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.on('scroll',({progress})=>{document.getElementById('prog').style.width=(progress*100)+'%';});
+(function(){const cr=document.getElementById('cur'),fl=document.getElementById('fol');if(!cr||!fl)return;let mx=-200,my=-200,fx=-200,fy=-200,vis=false;function move(e){mx=e.clientX;my=e.clientY;if(!vis){vis=true;cr.style.opacity='1';fl.style.opacity='1';}gsap.set(cr,{x:mx-5,y:my-5});}function lerp(){fx+=(mx-fx)*.12;fy+=(my-fy)*.12;gsap.set(fl,{x:fx-20,y:fy-20});requestAnimationFrame(lerp);}document.addEventListener('mousemove',move);document.addEventListener('mouseleave',()=>{cr.style.opacity='0';fl.style.opacity='0';vis=false;});document.querySelectorAll('a,button,.magnetic,.pcard,[data-tilt]').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('cur-grow'));el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-grow'));});lerp();})();
+function initMag(){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-(r.left+r.width/2))*.28,y:(e.clientY-(r.top+r.height/2))*.28,duration:.4,ease:'power2.out'});});el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));});}
+ScrollTrigger.create({start:'top -80',onEnter:()=>document.getElementById('nav').classList.add('sc'),onLeaveBack:()=>document.getElementById('nav').classList.remove('sc')});
+(function(){const h=document.getElementById('hbg'),m=document.getElementById('mmenu');let o=false;h.addEventListener('click',()=>{o=!o;m.classList.toggle('open',o);const s=h.querySelectorAll('span');o?(gsap.to(s[0],{rotate:45,y:3,duration:.3}),gsap.to(s[1],{rotate:-45,y:-3,duration:.3})):gsap.to(s,{rotate:0,y:0,duration:.3});});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{o=false;m.classList.remove('open');gsap.to(h.querySelectorAll('span'),{rotate:0,y:0,duration:.3});}));})();
+gsap.from('.ph-ey',{opacity:0,y:18,duration:.8,ease:'expo.out',delay:.2});
+gsap.from('.ph-title',{opacity:0,y:55,duration:1.2,ease:'expo.out',delay:.3});
+gsap.from('.ph-sub,.ph-count',{opacity:0,y:28,duration:.9,stagger:.1,ease:'expo.out',delay:.5});
+gsap.utils.toArray('.pcard').forEach((c,i)=>gsap.from(c,{opacity:0,y:55,duration:1.1,delay:(i%3)*.1,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 88%',toggleActions:'play none none none'}}));
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{rotateY:((e.clientX-r.left)/r.width-.5)*9,rotateX:-(((e.clientY-r.top)/r.height-.5)*9),transformPerspective:900,duration:.4,ease:'power2.out'});});
+  el.addEventListener('mouseleave',()=>gsap.to(el,{rotateY:0,rotateX:0,duration:.75,ease:'elastic.out(1,.5)'}));
+});
+document.querySelectorAll('.fbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.f;
+    document.querySelectorAll('.pcard').forEach(c=>{
+      const show=f==='all'||c.dataset.cat===f;
+      gsap.to(c,{opacity:show?1:.12,scale:show?1:.97,duration:.4,ease:'power2.out'});
+    });
+  });
+});
+let cc=0;
+document.querySelectorAll('.badd').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const orig=btn.textContent;btn.textContent='Added ✓';btn.style.background='var(--gold)';
+    setTimeout(()=>{btn.textContent=orig;btn.style.background='';},1600);
+    cc++;const cb=document.getElementById('cartBtn');cb.textContent=`Bag (${cc})`;gsap.fromTo(cb,{scale:1.14},{scale:1,duration:.32,ease:'back.out'});
+  });
+});
+lenis.on('scroll',({velocity})=>{document.querySelector('.mtrack').style.animationDuration=Math.max(8,32/(1+Math.abs(velocity||0)*.2))+'s';});
+initMag();
+</script>
+</body>
+</html>
